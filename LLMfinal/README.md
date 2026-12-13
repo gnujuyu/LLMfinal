@@ -44,6 +44,17 @@ python -m pip install "torch>=2.6,<3" "transformers>=4.49,<5"
 python -c "from transformers import AutoTokenizer, AutoModel; n='sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'; AutoTokenizer.from_pretrained(n); AutoModel.from_pretrained(n)"
 ```
 
+## 50장 분류 비교 결과
+
+선정한 캡처 50장의 기준 분류와 두 방식의 결과를 비교했습니다.
+
+| 비교 방식 | 기준 분류와 일치 |
+| --- | ---: |
+| OCR 텍스트 기반 분류 | 25/50장 (50%) |
+| OCR과 VLM을 활용한 저장 결과 | 44/50장 (88%) |
+
+[장별 비교 결과 CSV](validation/results-50.csv)에서 각 캡처의 기준 분류, OCR 분류, OCR+VLM 저장 결과를 대조할 수 있습니다. [검증 기록](validation/README.md)에는 집계 기준을 정리했습니다.
+
 ## 제출 파일
 
 - `app.py`, `index.html` — 웹 서버, API, 웹 인터페이스
