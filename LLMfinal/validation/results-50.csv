@@ -1,0 +1,51 @@
+﻿batch_size,id_prefix,reference_category,ocr_text_only,saved_ocr_vlm,image_file
+30,3ac5bc1fc,공연·전시,공연·전시,공연·전시,capture-007.jpg
+30,d6cf996b4,공연·전시,공연·전시,디자인 참고,capture-081.jpg
+30,02224bbc0,공연·전시,공연·전시,공연·전시,capture-038.jpg
+30,2f3fbd43f,공연·전시,기타,공연·전시,capture-073.jpg
+30,634f7638c,공연·전시,기타,공연·전시,capture-078.jpg
+30,458ac0f8d,쇼핑,쇼핑,쇼핑,capture-001.jpg
+30,16af116bb,쇼핑,맛집·카페,쇼핑,capture-090.jpg
+30,fd65cdfc6,쇼핑,기타,쇼핑,capture-074.jpg
+30,5319575b3,쇼핑,쇼핑,쇼핑,capture-084.jpg
+30,9b71c5579,쇼핑,쇼핑,쇼핑,capture-070.jpg
+30,1e7a8fc41,맛집·카페,맛집·카페,맛집·카페,capture-002.jpg
+30,2373b2bfa,맛집·카페,기타,맛집·카페,capture-060.jpg
+30,7f1b25ef2,맛집·카페,맛집·카페,맛집·카페,capture-021.jpg
+30,bb3c0c1e2,맛집·카페,기타,맛집·카페,capture-096.jpg
+30,9245dd75f,맛집·카페,할인·혜택,맛집·카페,capture-098.jpg
+30,bbbaa37aa,학업·할 일,학업·할 일,학업·할 일,capture-013.jpg
+30,08cf45cb1,학업·할 일,학업·할 일,학업·할 일,capture-026.jpg
+30,fd20ad982,학업·할 일,학업·할 일,학업·할 일,capture-027.jpg
+30,b24e7c12d,학업·할 일,쇼핑,학업·할 일,capture-071.jpg
+30,dbd01f91a,학업·할 일,쇼핑,학업·할 일,capture-102.jpg
+30,14a0cb835,음악 기록,기타,책·콘텐츠,capture-105.jpg
+30,61b1c4e0d,음악 기록,기타,음악 기록,capture-110.jpg
+30,886d379ac,음악 기록,기타,음악 기록,capture-112.jpg
+30,0ae970a56,음악 기록,기타,음악 기록,capture-115.jpg
+30,cf0b12154,음악 기록,기타,음악 기록,capture-119.jpg
+30,517136288,문장·기록,기타,문장·기록,capture-095.jpg
+30,2d1b9bee3,문장·기록,문장·기록,음악 기록,capture-017.jpg
+30,5214f2e86,문장·기록,기타,문장·기록,capture-067.jpg
+30,12f6d4909,문장·기록,기타,문장·기록,capture-034.jpg
+30,dde9cef6d,문장·기록,기타,문장·기록,capture-028.jpg
+20,e113f049d,공연·전시,공연·전시,공연·전시,capture-010.jpg
+20,fef8409de,공연·전시,공연·전시,공연·전시,capture-032.jpg
+20,f39a626d5,공연·전시,공연·전시,공연·전시,capture-039.jpg
+20,b27e7a252,쇼핑,쇼핑,쇼핑,capture-048.jpg
+20,6a599dd45,쇼핑,쇼핑,쇼핑,capture-087.jpg
+20,da18e010c,쇼핑,쇼핑,쇼핑,capture-064.jpg
+20,fcd63e8f2,맛집·카페,맛집·카페,맛집·카페,capture-043.jpg
+20,7a7d9b4ca,맛집·카페,기타,맛집·카페,capture-061.jpg
+20,3daf3e415,맛집·카페,맛집·카페,맛집·카페,capture-097.jpg
+20,46e51f2ad,학업·할 일,학업·할 일,학업·할 일,capture-006.jpg
+20,58ccd1041,음악 기록,기타,음악 기록,capture-118.jpg
+20,516eb5cf3,음악 기록,기타,음악 기록,capture-111.jpg
+20,a97f21df2,음악 기록,기타,책·콘텐츠,capture-103.jpg
+20,15ef39817,문장·기록,기타,문장·기록,capture-094.jpg
+20,98920d29f,디자인 참고,기타,기타,capture-088.jpg
+20,03647becd,디자인 참고,기타,기타,capture-092.jpg
+20,761fd565e,디자인 참고,디자인 참고,디자인 참고,capture-011.jpg
+20,30700c54f,디자인 참고,디자인 참고,디자인 참고,capture-012.jpg
+20,9c79e8c51,뉴스·시사,뉴스·시사,뉴스·시사,capture-009.jpg
+20,cbeacc22e,뉴스·시사,뉴스·시사,뉴스·시사,capture-101.jpg

@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAVY · 스크린샷 보관함</title>
+<style>
+:root{color-scheme:light;--ink:#17273a;--muted:#53647a;--blue:#1944a8;--edge:#dce3ed;--paper:#f3f6fb;font:16px/1.55 system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper)}
+header{background:#132746;color:white}
+.wrap{max-width:1180px;margin:auto;padding:1.2rem}
+header .wrap{padding-top:2.4rem;padding-bottom:2.25rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.55rem,7vw,4.1rem);letter-spacing:-.08em;line-height:1.1}
+header p{margin-top:.75rem;color:#dce7fa}
+.toolbar,.actions,.chips,.card-labels{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.toolbar{justify-content:space-between;margin-bottom:1rem}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid #b8c9e4;background:white;color:#17396e;border-radius:.56rem;padding:.5rem .8rem;font-weight:650}
+button:hover{background:#eef4ff}
+button:disabled{opacity:.55;cursor:wait}
+button.primary{color:white;background:var(--blue);border-color:var(--blue)}
+button[aria-pressed=true]{background:#17396e;color:white}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2865ea;outline-offset:3px}
+.panel{background:white;border:1px solid var(--edge);border-radius:1rem;padding:1.1rem;margin-bottom:1rem}
+.panel h2{font-size:1.15rem;margin-bottom:.5rem}
+.search{display:flex;gap:.45rem}
+.search input{flex:1;min-width:0}
+input:not([type=checkbox],[type=file]),select{border:1px solid #a2b2cb;border-radius:.55rem;color:var(--ink);background:white;padding:.58rem .66rem}
+.chips{margin-top:.65rem}
+.chips button{font-size:.87rem}
+.drop{display:grid;gap:.4rem;border:1px dashed #8aa0c4;border-radius:.75rem;padding:.8rem;background:#f5f8ff}
+.drop.over{background:#e1edff;border-color:#2964d6}
+.drop input{max-width:100%}
+.hint{color:var(--muted);font-size:.9rem}
+#feedback{min-height:1.4em;margin-top:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
+.card{background:white;border:1px solid var(--edge);border-radius:.9rem;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;background:#e7edf7}
+.card-body{padding:.75rem;display:grid;gap:.35rem}
+.card h3{font-size:1.08rem;overflow-wrap:anywhere}
+.card .hint{overflow-wrap:anywhere}
+.badge{font-size:.79rem;color:#163d81;background:#e9f0fc;font-weight:670;padding:.12rem .4rem;border-radius:.32rem}
+.badge[data-status=expired],.badge[data-status=outside]{color:#71261f;background:#fbe7e3}
+.badge[data-status=unknown]{color:#674400;background:#fff0c7}
+.badge[data-status=active],.badge[data-status=upcoming]{color:#16543a;background:#dbf5e9}
+.result-title{font-size:1rem;margin:1rem 0 .5rem}
+.empty{padding:1rem;background:white;border:1px solid var(--edge);border-radius:.75rem}
+dialog{width:min(680px,93vw);max-height:90vh;border:1px solid var(--edge);border-radius:1rem;padding:1rem;color:var(--ink)}
+dialog::backdrop{background:#0d1b36a0}
+dialog img{max-width:100%;max-height:40vh;display:block;margin:.7rem auto;object-fit:contain}
+dialog .toolbar{margin-bottom:.25rem}
+dialog details{margin:.6rem 0;overflow-wrap:anywhere}
+#edit-form{display:grid;gap:.5rem;margin-top:.7rem}
+#edit-form label{display:grid;gap:.2rem}
+#edit-form label[hidden]{display:none}
+#ocr-text{white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:530px){.wrap{padding:1rem}.search button{padding-inline:.5rem}.grid{grid-template-columns:1fr}.card img{height:170px}}
+:root{--ink:#191c2b;--muted:#51566c;--blue:#27243d;--edge:#e5e1ef;--paper:#f8f7fc;font-family:system-ui,"Malgun Gothic",sans-serif}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--edge)}
+header .wrap,.brand{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+header .wrap{padding-block:.8rem}
+.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.06em}
+.mark{position:relative;width:2.3rem;height:2.3rem;border-radius:.8rem;background:#e3dcff}
+.mark::before,.mark::after{content:"";position:absolute;left:.57rem;top:.64rem;width:.94rem;height:.76rem;border:1.7px solid #29243d;border-radius:.2rem}
+.mark::before{transform:translate(-.09rem,-.09rem)}.mark::after{transform:translate(.19rem,.17rem);background:#e3dcff}
+.tabs{background:#f4f1fa;padding:.22rem;border-radius:999px;gap:.15rem}
+button{border-color:#d8d2e8;color:#29243d;border-radius:999px;min-height:42px}
+button:hover{background:#f1ecfc}
+button.primary:hover{background:#423958}
+button[aria-pressed=true]{background:#29243d}
+.tabs button{font-size:.87rem;border:none;padding:.35rem .8rem}
+main.wrap{padding-top:1.5rem;padding-bottom:3rem}
+.panel,.card,.empty{border-radius:1.4rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#eeeafe 7%,#e4e7ff 65%,#f6e9f5);border:0;padding:clamp(1.2rem,4.3vw,2.5rem)}
+.hero h1{font-size:clamp(2.15rem,5.5vw,4rem);line-height:1.12}
+.hero-copy{max-width:39rem;position:relative}
+.hero p{margin:.7rem 0 1rem;color:#4d4662}
+.hero .search{background:white;padding:.32rem;border-radius:1rem;box-shadow:0 8px 22px #38297d12}
+.hero .search input{border:0;background:none}
+.hero .search button{border-radius:.72rem;padding-inline:1rem}
+.hero .chips button{background:#ffffffb8;border-color:transparent}
+.hero-art{position:absolute;z-index:-1;inset:0 0 0 auto;width:32%;pointer-events:none}
+.hero-art img{position:absolute;width:73%;border:5px solid white;border-radius:1rem;box-shadow:0 14px 25px #38326238}
+.hero-art img:first-child{left:3%;top:23%;transform:rotate(-12deg)}
+.hero-art img:last-child{right:6%;top:36%;transform:rotate(12deg)}
+.ingest{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.drop{padding:1rem;background:#f6f1fc;border-radius:1rem;border-color:#bdb0d9}
+.drop.over{background:#ebe0ff;border-color:#7256bc}
+.sync{padding:1rem;background:#efeff9;border-radius:1rem;display:grid;gap:.4rem;align-content:start}
+.sync h3{font-size:1rem}
+.library h2{font-size:1.25rem;letter-spacing:-.04em}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.55rem;margin-bottom:1rem}
+.library-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-bottom:.75rem}
+.library-tools[hidden]{display:none}
+#ask-result:not(:empty){display:grid;gap:.7rem;margin-top:.85rem}
+.ask-answer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .9rem;align-items:center;padding:.85rem 1rem;background:#f4f6ff;border:1px solid #e0e5f3;border-radius:1rem}
+.ask-answer p{grid-column:1;margin:0;line-height:1.55;overflow-wrap:anywhere}
+.ask-answer a{grid-column:2;grid-row:1 / span 2;color:#304984;font-size:.85rem;font-weight:700;white-space:nowrap}
+.ask-answer .badge{justify-self:start}
+@media(max-width:420px){.ask-answer{grid-template-columns:1fr}.ask-answer a{grid-column:1;grid-row:auto}}
+.library-tools .folder:not([aria-pressed=true]){background:#eaf0fb}
+.folder{display:flex;align-items:center;gap:.55rem;min-height:52px;padding:.55rem .7rem;border-radius:.95rem;background:#fff;text-align:left}
+.folder[aria-pressed=true]{background:#29243d;color:white}
+.folder-mark{width:1.35rem;height:.9rem;border-radius:.22rem;background:var(--folder-color,#e5dcfb);position:relative;flex:none}
+.folder-mark::before{content:"";position:absolute;bottom:80%;left:0;width:.64rem;height:.27rem;border-radius:.18rem .18rem 0 0;background:inherit}
+.folder:nth-child(2){--folder-color:#f6d7bd}.folder:nth-child(3){--folder-color:#dfd5fa}.folder:nth-child(4){--folder-color:#cce8dd}.folder:nth-child(5){--folder-color:#d8e6ff}
+.card{box-shadow:0 8px 22px #27214307}
+.card-body button{justify-self:start}
+.badge{background:#eeeafa;color:#433764;border-radius:999px;padding:.2rem .5rem}
+.empty{display:grid;gap:.5rem;justify-items:start}
+@media(max-width:950px){.hero-art{opacity:.2}}
+@media(max-width:650px){.hero-art{display:none}.ingest{grid-template-columns:1fr}.tabs button{padding-inline:.55rem}.hero .chips button{min-height:39px}main.wrap{padding-top:.9rem}}
+:root{--paper:#efedf6;scroll-padding-top:1rem}
+body{max-width:490px;min-height:100vh;margin-inline:auto;background:#faf8ff;box-shadow:0 0 48px #28233e10}
+header{padding-top:env(safe-area-inset-top,0px)}
+.wrap{padding-inline:clamp(.7rem,3.8vw,1.15rem)}
+main.wrap{padding-top:.85rem;padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+.hero{padding:1.2rem}
+.hero h1{font-size:clamp(1.8rem,7.5vw,2.35rem)}
+.hero-art{display:none}
+.hero p{font-size:.91rem}
+.hero .chips{padding:.2rem 0}
+.hero .chips button{min-height:44px}
+button,.folder{min-height:44px}
+.folders{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.folder{font-size:.82rem;line-height:1.3;padding:.54rem .42rem;min-width:0;overflow-wrap:anywhere;gap:.35rem}
+.folder-mark{width:1.05rem;height:.74rem}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.card img{height:auto;aspect-ratio:1.05;object-position:center 35%}
+.card-body{padding:.55rem}
+.card-body button{font-size:.82rem;text-align:left}
+.card h3{font-size:.97rem;line-height:1.35}
+.ingest{grid-template-columns:1fr;margin-top:.7rem}
+.import-summary{cursor:pointer;font-size:1rem;font-weight:700;min-height:44px;padding:.51rem 0}
+#upload-panel{padding:.45rem .85rem}
+#upload-panel:not([open]) #feedback:empty{display:none}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(490px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;padding:.45rem .75rem calc(.45rem + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--edge)}
+.bottom-nav a,.bottom-nav button{display:grid;place-content:center;min-height:45px;text-align:center;padding:.35rem;color:#302849;text-decoration:none;background:#f4effa;border:0;border-radius:.62rem;font-size:.9rem;font-weight:700}
+.bottom-nav a:focus-visible,.bottom-nav button:focus-visible{outline:3px solid #6d53c5}
+dialog{max-width:min(460px,94vw);max-height:88dvh}
+dialog input,dialog select{width:100%;min-width:0}
+@media(max-width:350px){.folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--ink:#1a2031;--muted:#505b71;--edge:#e2e7f0;--blue:#202942;--paper:#e9edf6}
+body{background:#f8faff;box-shadow:0 0 60px #24345218}
+header{background:#f8faff;border:0}
+header .wrap{padding-block:.75rem}
+.mark,.mark::after{background:#dfe6fe}
+.tabs{background:#ecf0fa}
+.tabs button{background:transparent}
+.tabs button[aria-pressed=true]{background:#252c43}
+.hero{background:radial-gradient(ellipse at 96% 9%,#f2e9fd,transparent 55%),linear-gradient(145deg,#dce6ff,#eef1ff);padding:1.2rem 1rem 1rem;border-radius:1.8rem}
+.hero h1{font-size:clamp(1.85rem,8vw,2.5rem);letter-spacing:-.075em}
+.hero p{margin:.55rem 0 .85rem;color:#4b5673}
+.hero .search{border-radius:999px;padding:.28rem;align-items:center}
+.hero .search button{border-radius:999px;min-height:44px}
+.search-icon{position:relative;width:.8rem;height:.8rem;border:2px solid #58617c;border-radius:50%;margin-left:.68rem;flex:none}
+.search-icon::after{content:"";position:absolute;right:-.27rem;bottom:-.16rem;width:.35rem;height:2px;background:#58617c;transform:rotate(47deg)}
+.hero .search input{font-size:1rem;padding-left:.47rem}
+.hero .chips button{font-size:.78rem;color:#2d3750;min-height:38px}
+.panel,.card,.empty{border-color:#e3e8f1}
+#upload-panel{background:#fff;border-radius:1.2rem}
+.folder{background:#fff;box-shadow:0 2px 6px #24345208}
+.folder[aria-pressed=true]{background:#252c43;box-shadow:0 3px 8px #232d4440}
+.grid{gap:.65rem}
+.card{border-radius:1.26rem;box-shadow:0 8px 20px #273b5a0c}
+.card-visual{display:block;width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:#e5ebf6}
+.card-visual img{aspect-ratio:1.1;width:100%;object-fit:cover;transition:transform .2s ease}
+.card-visual:hover img{transform:scale(1.035)}
+.card-body{padding:.65rem}
+.card-body .badge{font-size:.72rem}
+.card-body .hint{font-size:.81rem}
+.bottom-nav{bottom:calc(.55rem + env(safe-area-inset-bottom,0px));width:min(458px,calc(100% - 1.5rem));padding:.28rem;border:1px solid #e4e9f3;border-radius:999px;background:#fffffff5;box-shadow:0 8px 26px #26365022}
+.bottom-nav a,.bottom-nav button{border-radius:999px;background:transparent}
+.bottom-nav a:hover{background:#edf1fc}
+.bottom-nav button{background:#252c43;color:white}
+.bottom-nav :focus-visible{outline-offset:1px}
+/* Keep the same layout on mobile, with more room for captures on desktop. */
+:root{--edge:#e2deee;--paper:#eeeaf5;--blue:#342b54;--ink:#261f36;--muted:#615a72}
+body{max-width:980px;background:#fcfbfe}
+header{background:#fcfbfe;border-bottom:1px solid #eeeaf5}
+header .wrap{min-height:70px}
+.brand{gap:.55rem;letter-spacing:.025em}
+main.wrap{display:grid;gap:.85rem;padding-top:1rem}
+.panel{margin:0;background:#fff}
+.hero{padding:clamp(1rem,4vw,2rem);background:linear-gradient(125deg,#eee9fa,#f5f1fc 65%,#e8ecfa)}
+.hero h1{max-width:20ch;font-size:clamp(1.85rem,6vw,3rem);letter-spacing:-.06em}
+.hero p{max-width:37ch}
+.hero .search{max-width:41rem;border:1px solid #e7e1f0}
+.hero .chips{gap:.4rem;margin-top:.55rem}
+.hero .chips button{background:#ffffffc9;border:1px solid #e7e1f1}
+#ask-panel,#upload-panel{padding:.25rem 1rem;border-radius:1.15rem}
+#ask-panel .import-summary,#upload-panel .import-summary{padding-block:.68rem}
+#ask-panel[open],#upload-panel[open]{padding-bottom:1rem}
+#ask-submit{white-space:nowrap}
+
+#ask-ai-option{font-size:.78rem;color:var(--muted);margin:.15rem 0 .55rem}
+#discovery:not([hidden]){margin:.65rem 0;padding:.7rem 1rem}
+#discovery h2{font-size:1rem;margin:0 0 .3rem}
+#discovery-items button{width:100%;display:flex;gap:.55rem;align-items:center;text-align:left;margin-top:.3rem}
+#discovery-items img{width:2rem;height:2.5rem;object-fit:contain;border-radius:.3rem}
+#discovery-items small{display:block;color:var(--muted);font-weight:400}
+.ask-answer{background:#f7f4fb;border-color:#eae4f2}
+.ask-answer a{color:#493b76}
+.library{padding-top:.6rem}
+.library-tools{padding:.4rem;background:#f1edf7;border-radius:1rem;margin-bottom:.75rem}
+.library-tools .folder:not([aria-pressed=true]){background:#fff}
+.folder{border-color:#e4deee;box-shadow:none}
+.folder[aria-pressed=true]{background:#342b54;box-shadow:none}
+.card{border-color:#e8e2ef}
+.card-body{gap:.38rem}
+.card-event-list{margin:.35rem 0 0;padding-inline-start:1.05rem;font-size:.74rem;line-height:1.45;overflow-wrap:anywhere}
+.card-event-list li+li{margin-top:.25rem}
+.card-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem}
+.card-actions button{padding:.3rem .6rem;min-height:36px}
+.bottom-nav button{background:#342b54}
+@media(min-width:700px){
+  .wrap{padding-inline:clamp(1.4rem,4vw,2.5rem)}
+  .folders{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+  .library-tools{max-width:430px}
+}
+@media(max-width:370px){
+  #ask-submit{padding-inline:.65rem}
+}
+@media(prefers-reduced-motion:reduce){.card-visual img{transition:none}}
+#detail-image{max-height:48dvh;border-radius:1rem;background:#edf1fb}
+dialog{box-shadow:0 18px 50px #17224236}
+@media(prefers-reduced-motion:reduce){.card-visual img{transition:none}}
+/* Warm paper and color-coded folders for the SAVY library. */
+:root{--ink:#29251f;--muted:#645a51;--edge:#e9e1d6;--paper:#ece7df;--blue:#302822}
+body,header{background:#fcfaf6}
+header{border-color:var(--edge)}
+.hero{background:#eee5d9;border:1px solid #e7dccc}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);letter-spacing:-.07em}
+.hero p,.hero .chips button{color:#51463b}
+.hero .search{border-color:#ddd0bf}
+.hero .chips button{border-color:#ded0bd}
+.library h2{font-size:clamp(1.65rem,5vw,2.2rem);letter-spacing:-.06em}
+.library-tools{background:#efebe5}
+.folders .folder{
+  --tile:#eee7de;
+  min-height:65px;padding:.6rem;border-color:transparent;border-radius:1rem;
+  background:var(--tile);color:#332c26;font-size:.87rem;font-weight:750;
+}
+.folders .folder:nth-child(4n+2){--tile:#ead7c2}
+.folders .folder:nth-child(4n+3){--tile:#dce7de}
+.folders .folder:nth-child(4n+4){--tile:#eadde8}
+.folders .folder:nth-child(4n+5){--tile:#eee5c6}
+.folders .folder[aria-pressed=true],.library-tools .folder[aria-pressed=true]{background:#302822;color:white}
+.folders .folder-mark{background:currentColor;opacity:.38}
+.ask-answer{background:#f6f0e8;border-color:#e9dfd1}
+.ask-answer a{color:#57412d}
+.card{border-color:#ebe2d7}
+.bottom-nav button{background:#302822}
+.brand{gap:.55rem;color:#3b3246;letter-spacing:-.065em;font-size:1.85rem;font-weight:850;line-height:1}
+.savy-mark{display:grid;place-items:center;width:2.15rem;height:2.15rem;border-radius:.75rem;background:#ece4f2;color:#5a4369}
+.savy-mark::before{content:"";width:.8rem;height:1rem;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);border-radius:.12rem .12rem 0 0}
+.savy-dot{color:#8a5c91}
+
+/* The library tabs sit above a compact three-column gallery. */
+.tabs{padding:.25rem;background:#eee9e2;border:1px solid #e7e0d7}
+.tabs button[aria-pressed=true]{background:#302822}
+.library-tools{display:flex;gap:.45rem;padding:0;background:transparent;margin-bottom:0}
+.library-tools .folder{flex:1;min-height:42px;justify-content:center;padding:.42rem .6rem}
+.folders{
+  display:flex;gap:.4rem;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;
+  margin:0;padding:.45rem .15rem .3rem;
+}
+.folders::-webkit-scrollbar{display:none}
+#folder-scroll{width:100%;min-width:0;height:1.25rem;margin:0;accent-color:#705c7d;cursor:ew-resize}
+.folders .folder{
+  flex:none;min-height:40px;padding:.43rem .78rem;border-radius:999px;
+  background:transparent;border:1px solid #e1d9ce;color:#51463b;white-space:nowrap;
+}
+.folders .folder[aria-pressed=true]{background:#302822;border-color:#302822;color:#fff}
+.folders .folder-mark{display:none}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,1.5vw,.65rem)}
+.card{border-radius:.85rem}
+.card-visual img{aspect-ratio:1.1;max-height:215px}
+.card-body{padding:clamp(.32rem,1.3vw,.6rem);gap:.3rem}
+.card-labels{gap:.25rem}
+.card-body .badge{font-size:clamp(.65rem,2.1vw,.75rem);padding:.16rem .36rem}
+.card-actions button{font-size:.72rem;padding:.28rem .38rem}
+.card{position:relative}
+.candidate-bookmark{
+  position:absolute;z-index:1;top:.36rem;right:.36rem;display:grid;place-items:center;
+  width:32px;height:32px;min-height:32px;padding:0;border:1px solid #fff;
+  border-radius:.55rem;background:#fff;color:#3b3246;box-shadow:0 2px 8px #21192929;
+}
+.candidate-bookmark::before,.candidate-bookmark::after{
+  content:"";position:absolute;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+}
+.candidate-bookmark::before{width:13px;height:16px;background:currentColor}
+.candidate-bookmark::after{width:9px;height:11px;transform:translateY(-.5px);background:#fff}
+.candidate-bookmark[aria-pressed=true]{background:#302822;color:#fff}
+.candidate-bookmark[aria-pressed=true]::after{display:none}
+.comparison-wrap{overflow-x:auto;border:1px solid #e9dfd1;border-radius:.85rem;margin:.55rem 0}
+.comparison-table{border-collapse:collapse;width:100%;font-size:.86rem}
+.comparison-table th,.comparison-table td{padding:.55rem .7rem;text-align:left;vertical-align:middle}
+.comparison-table th{background:#f6f0e8;font-weight:700;white-space:nowrap}
+.comparison-table td{border-top:1px solid #e9dfd1}
+.comparison-evidence{display:flex;align-items:center;gap:.65rem;min-width:8rem;overflow-wrap:anywhere}
+.comparison-evidence img{width:4.25rem;height:5rem;flex:none;object-fit:contain;background:#f6f0e8;border-radius:.35rem}
+.comparison-original{display:inline-block;padding:.28rem .45rem;white-space:nowrap;color:#57412d;font-weight:700}
+@media(max-width:420px){.comparison-table th,.comparison-table td{padding:.42rem}.comparison-evidence{gap:.35rem;min-width:6rem}.comparison-evidence img{width:2.4rem;height:3rem}}
+#merge-suggestion:not([hidden]){padding:.9rem 1rem;margin:.6rem 0}
+.merge-previews{display:flex;gap:.55rem;margin:.55rem 0}
+.merge-previews img{width:3.6rem;height:4.2rem;object-fit:contain;border-radius:.4rem;background:#f6f0e8}
+.group-pages:not([hidden]){display:flex;justify-content:center;align-items:center;gap:.65rem;margin:.5rem 0}
+/* Library and capture detail */
+.card-body{padding:clamp(.45rem,1.5vw,.8rem);gap:.38rem}
+.card-body .hint{line-height:1.45;overflow-wrap:anywhere}
+.card-visual:focus-visible,#details button:focus-visible,#details a:focus-visible{outline:2px solid #765d89;outline-offset:2px}
+#details{width:min(620px,94vw);max-width:none;max-height:88dvh;padding:0 1rem .9rem;background:#fffdf9}
+#details > .toolbar{position:sticky;top:0;z-index:2;margin:0;padding:.8rem 0 .6rem;background:#fffdf9;border-bottom:1px solid #e9dfd1}
+#details > .toolbar h2{margin:0;font-size:1.22rem}
+#detail-title{margin:.75rem 0 0;font-size:1.1rem;overflow-wrap:anywhere}
+#detail-meta{margin:.7rem 0;line-height:1.5}
+.music-card{padding:.75rem .9rem;margin:.65rem 0;border:1px solid #e9dfd1;border-radius:.75rem;background:#faf6ef}
+.music-card .hint{margin:.3rem 0 .5rem}
+.music-card a{color:inherit;font-weight:650}
+#detail-image{margin:.75rem auto;background:#f3eee6;border:1px solid #efe7dc;border-radius:.65rem}
+#details details:not([hidden]){padding:.55rem .7rem;border:1px solid #e9dfd1;border-radius:.65rem;background:#fff}
+#details details > summary{cursor:pointer;font-weight:650}
+#edit-form:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .8rem;padding:.75rem;border:1px solid #e9dfd1;border-radius:.75rem;background:#faf6ef}
+#edit-form h3,#edit-form .detail-full,#edit-form details,#edit-form .actions,#edit-form #detail-feedback{grid-column:1 / -1}
+#edit-form h3{margin:0;font-size:1rem}
+#structured-fields{display:grid;gap:.55rem;margin-top:.55rem}
+#related-items{display:grid;gap:.5rem;margin-top:.6rem}
+#related-items > p{margin:0}
+#related-items .history-entry{display:grid;gap:.42rem;padding:.65rem;background:#f8f3ec;border:1px solid #eadfd0;border-radius:.55rem}
+.history-entry p{margin:0;line-height:1.45}
+.history-evidence{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.65rem;border-top:1px solid #e9dfd1;padding-top:.4rem}
+.history-evidence a{color:#57412d;font-size:.82rem;font-weight:700;white-space:nowrap}
+@media(max-width:420px){
+  #details{padding-inline:.65rem}
+  #edit-form:not([hidden]){grid-template-columns:1fr}
+  .history-evidence{grid-template-columns:minmax(0,1fr)}
+}
+.quote-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.quote-gallery a{display:block;overflow:hidden;border:1px solid #e9dfd1;border-radius:.75rem;background:#faf6ef}
+.quote-gallery img{display:block;width:100%;height:clamp(135px,30vw,335px);object-fit:contain}
+.answer-summary,.answer-empty{padding:.85rem 1rem;border:1px solid #e9dfd1;border-radius:.85rem;background:#faf6ef}
+.answer-summary p,.answer-empty p{margin:.35rem 0 0;line-height:1.55;overflow-wrap:anywhere}
+.answer-heading{margin:.3rem 0 0;font-size:.95rem}
+.answer-source{display:grid;grid-template-columns:clamp(6rem, 25vw, 11rem) minmax(0,1fr);gap:clamp(.55rem, 2vw, 1rem);padding:.75rem;border:1px solid #e9dfd1;border-radius:.85rem;background:#fff}
+.answer-source img{display:block;width:100%;height:clamp(8rem, 30vw, 14rem);object-fit:contain;border-radius:.4rem;background:#f6f0e8}
+.answer-source .answer-name{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .65rem}
+.answer-source .answer-name a{color:#57412d;font-size:.8rem;font-weight:700;text-underline-offset:.17em}
+.answer-source h4{margin:.25rem 0;font-size:.95rem;overflow-wrap:anywhere}
+.answer-source p{margin:.25rem 0;overflow-wrap:anywhere}
+.answer-source .actions{margin-top:.45rem;gap:.4rem;flex-wrap:wrap}
+.answer-source .actions a,.answer-source .actions button{display:inline-flex;align-items:center;min-height:36px;padding:.3rem .65rem;border:1px solid #e9dfd1;border-radius:.6rem;background:#faf6ef;color:#57412d;font-size:.8rem;font-weight:650}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand" aria-label="SAVY"><span class="savy-mark" aria-hidden="true"></span><span aria-hidden="true">savy<span class="savy-dot">.</span></span></div>
+  <button id="mine" type="button" hidden>내 보관함으로 돌아가기</button>
+</div></header>
+<main class="wrap">
+  <section class="panel hero" aria-labelledby="find-heading">
+    <div class="hero-art" aria-hidden="true"><img src="/image/sample-cafe" alt=""><img src="/image/sample-art" alt=""></div>
+    <div class="hero-copy"><h1 id="find-heading">찍어 둔 캡처,<br>필요할 때 다시!</h1>
+    <p>이름이 기억나지 않아도, 단서로 찾는 캡처</p>
+    <form id="search" class="search">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="query" type="search" aria-label="스크린샷 검색 또는 질문" maxlength="160" placeholder="5만원 이하 니트는?">
+      <button type="submit" class="primary">검색</button>
+      <button type="submit" id="ask-submit">질문하기</button>
+    </form>
+    <div class="chips" id="suggestions">
+      <button type="button" data-ask>5만원 이하 니트는?</button>
+      <button type="button">근처 카페 및 맛집</button>
+      <button type="button">연말에 읽고 싶은 글귀</button>
+    </div>
+    </div>
+  </section>
+  <details class="panel" id="ask-panel">
+    <summary class="import-summary">캡처에 물어보기</summary>
+    <p id="ask-ai-option" hidden>질문하기를 누르면 질문과 관련 캡처의 추출 정보를 FactChat으로 보내 답변을 정리합니다.</p>
+    <div id="ask-result" aria-live="polite"></div>
+  </details>
+  <section class="panel" id="discovery" aria-labelledby="upcoming-heading" hidden>
+    <h2 id="upcoming-heading">곧 예정된 공연 및 전시</h2>
+    <div id="discovery-items"></div>
+  </section>
+  <details class="panel" id="upload-panel">
+    <summary class="import-summary" id="upload-heading">스크린샷 가져오기</summary>
+    <p class="hint">가져오는 새 이미지는 FactChat에서 분석한 뒤 보관함에 저장해요.</p>
+    <div class="ingest">
+    <label class="drop" id="drop">여러 장을 끌어다 놓거나 파일을 선택하세요.
+      <input id="files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+      <span class="hint">이미지당 최대 12MB · 기본 분석은 이 PC에서 처리</span>
+    </label>
+    <div class="sync">
+      <h3>스크린샷 폴더 연결</h3>
+      <p class="hint" id="folder-help">스크린샷만 들어 있는 폴더를 선택하세요.</p>
+      <div class="actions"><button id="connect" type="button">폴더 연결</button><button id="sync" type="button" hidden>새 캡처 가져오기</button><button id="disconnect" type="button" hidden>연결 해제</button></div>
+      <input id="folder-fallback" type="file" webkitdirectory multiple hidden>
+      <p class="hint" id="folder-feedback" role="status"></p>
+    </div></div>
+    <p class="hint" id="feedback" role="status"></p>
+  </details>
+  <div class="toolbar library" id="library-start">
+    <div><h2>보관함</h2><p class="hint" id="date-note"></p></div>
+    <p class="hint" id="count" aria-live="polite"></p>
+  </div>
+  <nav class="library-tools" id="library-tools" aria-label="검토 및 후보 목록"></nav>
+  <nav class="folders" id="folders" aria-label="용도별 스크린샷 폴더"></nav>
+  <input id="folder-scroll" type="range" min="0" max="1" value="0" aria-label="카테고리 좌우 이동" hidden>
+  <section id="merge-suggestion" class="panel" aria-live="polite" hidden></section>
+  <div id="results"></div>
+</main>
+<nav class="bottom-nav" aria-label="빠른 이동">
+  <a href="#find-heading">검색</a><a href="#library-start">보관함</a><button id="open-import" type="button">＋ 가져오기</button>
+</nav>
+<dialog id="details">
+  <div class="toolbar"><h2>스크린샷 원본</h2><button id="close" type="button">닫기</button></div>
+  <h3 id="detail-title"></h3>
+  <p id="detail-meta" class="hint"></p>
+  <img id="detail-image" alt="저장한 스크린샷">
+  <div id="music-card" class="music-card" hidden>
+    <strong id="music-track"></strong>
+    <p class="hint">예전에 저장한 곡이에요. 다시 들어보실래요?</p>
+    <a id="music-link" target="_blank" rel="noopener noreferrer">YouTube Music에서 찾기 ↗</a>
+  </div>
+  <div id="group-pages" class="group-pages" hidden>
+    <button id="group-previous" type="button" aria-label="이전 원본">‹ 이전</button>
+    <span id="group-position" aria-live="polite"></span>
+    <button id="group-next" type="button" aria-label="다음 원본">다음 ›</button>
+  </div>
+  <section id="capture-events" hidden><h3>캡처 속 공연 일정</h3></section>
+  <details><summary>읽은 텍스트</summary><p id="ocr-text"></p></details>
+  <details id="related-captures" hidden><summary>관련 캡처와 변경 이력</summary><div id="related-items"></div></details>
+  <section id="restaurant-map" hidden>
+    <label for="restaurant-name">지도 검색용 가게 이름</label>
+    <input id="restaurant-name" maxlength="80" placeholder="예: 오매리 카페">
+    <div class="actions">
+      <button id="save-restaurant-name" type="button">이름 저장</button>
+      <button id="open-restaurant-map" type="button" hidden>지도에서 열기</button>
+    </div>
+    <p id="restaurant-feedback" class="hint" role="status"></p>
+  </section>
+  <form id="edit-form" hidden>
+    <h3>캡처 정보 편집</h3>
+    <label class="detail-full">제목<input name="title" maxlength="80" required></label>
+    <label>장소<input name="place" maxlength="80"></label>
+    <label>분류<select name="category"></select></label>
+    <label>보조 카테고리<select name="secondary"></select></label>
+    <details><summary>추출 정보</summary><div id="structured-fields"></div></details>
+    <label class="detail-full">검색 태그<input name="tags" maxlength="300" placeholder="예: 실내 화분, 파란색 표지"></label>
+    <label>시작일<input name="start" type="date"></label>
+    <label>종료일 또는 마감일<input name="end" type="date"></label>
+    <div class="actions"><button class="primary">수정 저장</button><button id="delete" type="button">보관함에서 삭제</button></div>
+    <p class="hint" id="detail-feedback" role="status"></p>
+  </form>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const query = $("query"), dialog = $("details"), edit = $("edit-form");
+const labels = {active:"진행 중",upcoming:"예정",expired:"종료",unknown:"기간 확인 필요",none:"상시 정보",outside:"검색 기간 밖"};
+let demo = false, busy = false, requestNumber = 0, currentItem, config, activeCategory = "";
+const restaurantStorageKey = "dasi-restaurant-candidates";
+let restaurantNotes = {};
+try { restaurantNotes = JSON.parse(localStorage.getItem(restaurantStorageKey) || "{}") || {}; } catch {}
+
+function saveRestaurantNote(id, fields) {
+  const next = {...restaurantNotes, [id]: {...restaurantNotes[id], ...fields}};
+  localStorage.setItem(restaurantStorageKey, JSON.stringify(next));
+  restaurantNotes = next;
+}
+
+function restaurantMapUrl(name, place) {
+  const search = [name, place && !name.includes(place) ? place : ""].filter(Boolean).join(" ");
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(search);
+}
+
+function suggestRestaurantName(text) {
+  const lines = (text ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean).slice(0, 14);
+  const addressIndex = lines.findIndex(line => /^(?:서울|부산|인천|대구|대전|광주|울산|세종|제주|경기|충북|충남|전북|전남|강원|경북|경남)\s+[^\n]*[동로길]\s*\d/.test(line));
+  if (addressIndex > 0) {
+    const kind = /^(?:피자|카페|식당|베이커리|한식|중식|일식|양식|분식)$/.test(lines[addressIndex - 1]);
+    const name = lines[addressIndex - (kind ? 2 : 1)];
+    if (name && /^[가-힣A-Za-z][가-힣A-Za-z0-9 &·’'-]{1,25}$/.test(name) && !/^(?:피자|카페|식당|베이커리|한식|중식|일식|양식|분식)$/.test(name)) return name;
+  }
+  const header = lines.findIndex(line => !/^\d{1,2}:\d{2}$/.test(line) && !/^(게시물|사진|팔로우)$/.test(line));
+  if (header >= 0 && /^[가-힣]{2,18}$/.test(lines[header]) &&
+      /단골집|유명한\s*집|방문\s*후기/.test(lines[header + 1] ?? "")) return lines[header];
+  for (const line of lines) {
+    const branch = line.match(/(?:^|\s)([\p{L}\p{N}]{2,14}\s+[가-힣]{2,12}점)(?:$|\s)/u);
+    if (branch) return branch[1];
+    const namedCafe = line.match(/(?:옆쪽에|옆에|근처에|상호명\s*[:：]|가게\s*이름\s*[:：])\s*([가-힣a-zA-Z0-9]{2,16}\s*(?:카페|식당|베이커리))(?=$|\s|인데|예요|입니다)/);
+    if (namedCafe) return namedCafe[1].trim();
+  }
+  const heading = lines[0]?.match(/^([가-힣]{2,8})[,，]\s*([가-힣a-zA-Z0-9]{2,16})$/);
+  if (heading) return heading[1] + " " + heading[2];
+  if (/^[가-힣]{2,8}\s+[가-힣]{2,12}$/.test(lines[0] ?? "") && /맛집|먹어|다녀온|방문/.test(lines[1] ?? "")) return lines[0];
+  if (lines.some(line => /^역할맥\s/.test(line))) return "역할맥";
+  return "";
+}
+
+function restaurantName(item) {
+  return restaurantNotes[item.id]?.name ?? (item.structured?.restaurant_name?.value?.trim() || suggestRestaurantName(item.text));
+}
+$("open-import").addEventListener("click", () => {
+  if (demo) setDemo(false);
+  $("upload-panel").open = true;
+  $("upload-panel").scrollIntoView({block:"start"});
+  $("upload-heading").focus({preventScroll:true});
+});
+const nativeFolders = typeof window.showDirectoryPicker === "function" && "indexedDB" in window;
+const imageName = name => /\.(png|jpe?g|webp|bmp|gif)$/i.test(name);
+let folder = null, folderBusy = false;
+const folderSyncInterval = 5000;
+
+function folderStore(mode, operation) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("pindle-folders", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("sources");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const tx = db.transaction("sources", mode);
+      const request = operation(tx.objectStore("sources"));
+      tx.oncomplete = () => { db.close(); resolve(request.result); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+    };
+  });
+}
+
+function folderMessage(message) { $("folder-feedback").textContent = message; }
+
+function folderControls() {
+  $("connect").disabled = folderBusy || busy;
+  $("sync").hidden = !folder;
+  $("disconnect").hidden = !folder;
+  $("sync").disabled = $("disconnect").disabled = folderBusy || busy;
+}
+
+async function syncFolder(interactive, quiet = false) {
+  if (!folder || folderBusy || busy || demo) return;
+  folderBusy = true;
+  folderControls();
+  try {
+    const permission = interactive ? await folder.handle.requestPermission({mode:"read"})
+      : await folder.handle.queryPermission({mode:"read"});
+    if (permission !== "granted") {
+      folderMessage(folder.handle.name + " · 새 캡처 가져오기를 눌러 읽기 권한을 다시 허용하세요.");
+      return;
+    }
+    if (!quiet) folderMessage(folder.handle.name + " · 새 이미지 확인 중");
+    const files = [];
+    for await (const entry of folder.handle.values()) {
+      if (entry.kind !== "file" || !imageName(entry.name)) continue;
+      const file = await entry.getFile();
+      const signature = file.lastModified + ":" + file.size;
+      if (folder.seen[file.name] !== signature && file.size <= 12000000) files.push(file);
+    }
+    if (files.length) {
+      const summary = await upload(files, {
+        target: "folder-feedback", maximum: 100,
+        saved: file => { folder.seen[file.name] = file.lastModified + ":" + file.size; }
+      });
+      await folderStore("readwrite", store => store.put(folder, "chosen"));
+      if (summary && files.length > 100) folderMessage($("folder-feedback").textContent + " · 다음 가져오기에 " + (files.length - 100) + "개 남음");
+    } else if (!quiet) folderMessage(folder.handle.name + " · 자동으로 새 캡처를 확인합니다.");
+  } catch {
+    folderMessage("연결한 폴더를 읽거나 변경 기록을 저장하지 못했어요. 폴더를 다시 선택해 주세요.");
+  } finally {
+    folderBusy = false;
+    folderControls();
+  }
+}
+
+async function connectFolder() {
+  if (!nativeFolders) { $("folder-fallback").click(); return; }
+  if (folderBusy || busy) return;
+  folderBusy = true;
+  folderControls();
+  let connected = false;
+  try {
+    const handle = await window.showDirectoryPicker({mode:"read"});
+    const same = folder && await handle.isSameEntry(folder.handle);
+    folder = {handle, seen:same ? folder.seen : {}};
+    connected = true;
+    try { await folderStore("readwrite", store => store.put(folder, "chosen")); }
+    catch { folderMessage("이 브라우저에 폴더 연결 정보를 저장할 수 없어요."); }
+  } catch (error) {
+    if (error.name !== "AbortError") folderMessage("폴더를 연결할 수 없어요. 지원되는 브라우저에서 다시 시도해 주세요.");
+  } finally {
+    folderBusy = false;
+    folderControls();
+  }
+  if (connected) await syncFolder(false);
+}
+
+async function restoreFolder() {
+  folderControls();
+  if (!nativeFolders) {
+    const fallback = "webkitdirectory" in $("folder-fallback");
+    $("connect").hidden = !fallback;
+    $("connect").textContent = "폴더에서 가져오기";
+    $("folder-help").textContent = fallback ? "선택한 스크린샷 폴더를 한 번 가져옵니다. 다음에 다시 선택해 주세요."
+      : "이 브라우저에서는 폴더 연결을 지원하지 않아요. 파일 선택으로 가져올 수 있어요.";
+    return;
+  }
+  $("folder-help").textContent = "스크린샷 폴더를 한 번 연결하세요. 읽기 권한이 유지되면 보관함을 열어 둔 동안 새 파일을 자동으로 가져옵니다.";
+  try {
+    const saved = await folderStore("readonly", store => store.get("chosen"));
+    if (folder || !saved) return;
+    folder = saved;
+    folderControls();
+    await syncFolder(false);
+  } catch {
+    folderMessage("저장한 폴더 연결 정보를 불러오지 못했어요.");
+  }
+}
+
+function add(parent, tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
+}
+
+async function api(path, payload) {
+  const options = payload === undefined ? {} : {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)};
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error ?? "요청을 처리하지 못했습니다.");
+  return data;
+}
+
+const scheduledCategories = new Set(["학업·할 일", "할인·혜택", "공연·전시", "기타"]);
+
+function dateLabel(item) {
+  if (!scheduledCategories.has(item.category)) return "";
+  if (!item.start && !item.end && item.schedule_note) return item.schedule_note;
+  if (item.start && item.end && item.start !== item.end) return item.start + " ~ " + item.end;
+  if (item.start) return item.end ? item.start : item.start + "부터";
+  return item.end ? item.end + "까지" : "";
+}
+
+function feature(id, action, target) {
+  return api("/api/items/" + id + "/feature", {action, target});
+}
+
+function showStructured(category, data = {}) {
+  const target = $("structured-fields");
+  target.replaceChildren();
+  for (const [key, label] of Object.entries(config?.fieldSchemas?.[category] ?? {})) {
+    const field = data[key] ?? {};
+    const row = add(target, "label", label);
+    const input = add(row, "input", "");
+    input.dataset.structured = key;
+    input.value = field.value ?? "";
+    input.placeholder = "확인 필요";
+    if (["published", "booking", "written"].includes(key)) input.type = "date";
+    if (key === "price") input.inputMode = "numeric";
+    if (field.source) add(row, "small", field.source === "manual" ? "사용자 확인·수정" : (field.source === "ocr" ? "OCR에서 읽음" : "자동 추출") + (field.evidence ? " · " + field.evidence : ""), "hint");
+  }
+}
+
+function upcomingShows(items, today) {
+  if (!today) return [];
+  const [year, month, date] = today.split("-").map(Number);
+  const nextMonthLastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const end = new Date(Date.UTC(year, month, Math.min(date, nextMonthLastDay))).toISOString().slice(0,10);
+  const eligible = items.filter(item => {
+    if (item.category !== "공연·전시" || !item.start || item.schedule_note) return false;
+    if (item.activity?.hidden || (item.activity?.snooze ?? "") > today) return false;
+    return item.start >= today && item.start <= end;
+  }).sort((a,b) => a.start.localeCompare(b.start));
+  return groupedCards(eligible).slice(0,3);
+}
+
+function showUpcoming(items) {
+  const panel = $("discovery");
+  const list = $("discovery-items");
+  const shows = demo ? [] : upcomingShows(items, config?.today);
+  panel.hidden = !shows.length;
+  list.replaceChildren();
+  for (const item of shows) {
+    const button = add(list, "button", "");
+    button.type = "button";
+    const image = add(button, "img", "");
+    image.src = "/image/" + item.id;
+    image.alt = "";
+    const caption = add(button, "span", item.title || item.category);
+    add(caption, "small", [dateLabel(item),item.place].filter(Boolean).join(" · "));
+    button.onclick = () => showDetails(item);
+  }
+}
+
+async function showRelated(item) {
+  const list = $("related-items");
+  list.textContent = "관련 캡처를 확인 중이에요.";
+  try {
+    const result = await api("/api/related/" + item.id);
+    if (currentItem !== item || !dialog.open) return;
+    list.replaceChildren();
+    async function act(action, target) {
+      try {
+        await feature(item.id, action, target);
+        await refresh();
+        const updated = libraryItems.find(record => record.id === item.id);
+        if (updated && currentItem === item && dialog.open) {
+          showDetails(updated);
+          $("related-captures").open = true;
+        }
+      }
+      catch (error) { add(list, "p", error.message, "hint"); }
+    }
+    function original(parent, record, label) {
+      const link = add(parent, "a", label);
+      link.href = "/image/" + record.id;
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
+    for (const [records, candidate] of [[result.members, false], [result.candidates, true]]) {
+      if (records.length) add(list, "strong", candidate ? "같은 대상으로 보이는 후보" : "연결된 캡처");
+      for (const record of records) {
+        const row = add(list, "p", "");
+        original(row, record, [record.title,record.place].filter(Boolean).join(" · "));
+        if (candidate) {
+          const button = add(row, "button", "연결");
+          button.type = "button";
+          button.onclick = () => act("link", record.id);
+        }
+      }
+    }
+    for (const entry of result.history) {
+      const row = add(list, "div", "", "history-entry");
+      add(row, "strong", entry.field + (entry.kind ? "" : entry.latest ? " 변경 이력" : " · 공지 순서 확인 필요"));
+      if (entry.kind === "lineup") add(row, "p", "캡처에서 확인된 목록 기준이에요. 출연 취소 여부는 판단하지 않습니다.", "hint");
+      for (const value of entry.values) {
+        const line = add(row, "div", "", "history-evidence");
+        add(line, "p", [value.published || (entry.kind ? "" : "공지 날짜 미확인"), value.value,
+          value.id === entry.latest ? "가장 최근 공지" : ""].filter(Boolean).join(" · "));
+        original(line, value, "원본 보기");
+      }
+    }
+    const picker = add(list, "select", "");
+    picker.setAttribute("aria-label", "직접 연결할 캡처");
+    picker.add(new Option("직접 연결할 캡처 선택", ""));
+    const select = add(list, "button", "다른 캡처 선택");
+    select.type = "button";
+    select.onclick = async () => {
+      try {
+        const {items} = await api("/api/items");
+        if (currentItem !== item || !dialog.open) return;
+        picker.options.length = 1;
+        items.filter(other => other.id !== item.id).forEach(other =>
+          picker.add(new Option([other.title,other.category,other.place].filter(Boolean).join(" · "),other.id)));
+        picker.focus();
+      } catch (error) { add(list, "p", error.message, "hint"); }
+    };
+    const link = add(list, "button", "선택 연결");
+    link.type = "button";
+    link.onclick = () => { if (picker.value) act("link", picker.value); };
+    if (result.grouped) {
+      const unlink = add(list, "button", "이 캡처 분리");
+      unlink.type = "button";
+      unlink.onclick = () => act("unlink");
+    }
+  } catch (error) { if (currentItem === item) list.textContent = error.message; }
+}
+
+function answerLink(parent, label, href) {
+  const link = add(parent, "a", label);
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function answerSource(output, source, index, title, detail) {
+  const card = add(output, "article", "", "answer-source");
+  const href = "/image/" + source.id;
+  const preview = answerLink(card, "", href);
+  const photo = add(preview, "img", "");
+  photo.src = href;
+  photo.loading = "lazy";
+  photo.alt = "근거 " + (index + 1) + " 원본";
+  const content = add(card, "div", "");
+  add(content, "span", "[" + (index + 1) + "] " + source.category, "badge");
+  const nameRow = add(content, "div", "", "answer-name");
+  if (title && title !== "제목 없는 캡처") add(nameRow, "h4", title);
+  if (source.restaurant_name) {
+    const address = source.address || source.place || "";
+    if (address) add(content, "p", /\d/.test(address) ? address : "지역 " + address, "hint");
+    const mapActions = add(content, "div", "", "actions");
+    answerLink(mapActions, "지도에서 열기", restaurantMapUrl(source.restaurant_name, address));
+  }
+  if (detail) add(content, "p", detail, "hint");
+  const actions = add(content, "div", "", "actions");
+  answerLink(actions, "원본 보기", href);
+  return actions;
+}
+
+function showComparison(output, response, question) {
+  const columns = [
+    {label:"일정", relevant:/날짜|일정|기간|언제|다음\s*달|빠른|가까운|다가오는|예정된|다음\s*(?:공연|전시)/.test(question),
+      value:([, start, end]) => [start, end].filter((v, i) => v !== "확인 필요" && (!i || v !== start)).join(" ~ ")},
+    {label:"장소", relevant:/장소|어디|위치/.test(question), value:row => row[3] === "확인 필요" ? "" : row[3]},
+    {label:"가격", relevant:/가격|원\s*이하|최저가|저렴|가장\s*싼/.test(question), value:row => row[4] === "확인 필요" ? "" : row[4]}
+  ];
+  const requested = columns.filter(column => column.relevant);
+  const shown = requested.length ? requested : columns.filter(column => response.table.some(column.value));
+  const wrap = add(output, "div", "", "comparison-wrap");
+  const table = add(wrap, "table", "", "comparison-table");
+  const header = table.createTHead().insertRow();
+  for (const label of ["근거 캡처", ...shown.map(column => column.label), "원본"]) {
+    add(header, "th", label).scope = "col";
+  }
+  const body = table.createTBody();
+  response.table.forEach((values, index) => {
+    const source = response.sources[index];
+    const row = body.insertRow();
+    const evidence = add(row.insertCell(), "div", "", "comparison-evidence");
+    const image = add(evidence, "img", "");
+    image.src = "/image/" + source.id;
+    image.alt = "";
+    image.loading = "lazy";
+    add(evidence, "span", values[0] || source.category);
+    for (const column of shown) add(row, "td", column.value(values) || "확인 필요");
+    const link = add(row.insertCell(), "a", "원본 보기", "comparison-original");
+    link.href = "/image/" + source.id;
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+}
+
+let libraryItems = [];
+let mergeScan = null;
+const dismissedMerges = new Set();
+
+function representativeScore(item) {
+  const fields = item.structured ?? {};
+  let score = (item.start ? 5 : 0) + (item.place?.trim() ? 3 : 0);
+  if (item.category === "공연·전시") {
+    if (fields.performers?.value) score += 3;
+    if (fields.booking?.value) score += 1;
+    if (/힌트|티저|teaser/i.test(item.title ?? "")) score -= 4;
+  }
+  if (fields.price?.value) score += 2;
+  if (item.category === "쇼핑" && fields.merchant?.value) score += 4;
+  return score;
+}
+
+function groupedCards(items) {
+  const cards = [];
+  const positions = new Map();
+  for (const item of items) {
+    if (!item.group) {
+      cards.push(item);
+      continue;
+    }
+    const position = positions.get(item.group);
+    if (position === undefined) {
+      positions.set(item.group, cards.length);
+      cards.push(item);
+    } else if (representativeScore(item) > representativeScore(cards[position])) {
+      cards[position] = item;
+    }
+  }
+  return cards;
+}
+
+async function showMergeSuggestion(items, revision) {
+  const panel = $("merge-suggestion");
+  panel.hidden = true;
+  if (demo || !config?.fieldSchemas) return;
+  const eligible = items.filter(item => ["공연·전시", "쇼핑"].includes(item.category));
+  const ungrouped = eligible.filter(item => !item.group);
+  const signature = JSON.stringify(eligible.map(({id,title,place,start,end,group,category,structured}) =>
+    [id,title,place,start,end,group,category,structured?.merchant?.value]));
+  if (mergeScan?.signature !== signature) {
+    const entries = new Map(items.map(item => [item.id,item]));
+    mergeScan = {signature, entries, promise: (async () => {
+      const pairs = new Map();
+      for (let i = 0; i < ungrouped.length; i += 4) {
+        const batch = await Promise.all(ungrouped.slice(i,i+4).map(async left => {
+          const {candidates} = await api("/api/related/" + left.id);
+          return [left,candidates];
+        }));
+        for (const [left,candidates] of batch) for (const candidate of candidates) {
+          if (!entries.has(candidate.id)) continue;
+          const target = entries.get(candidate.id);
+          const key = [left.id,target.group || target.id].sort().join(":");
+          pairs.set(key, [left.id,candidate.id]);
+        }
+      }
+      return pairs;
+    })()};
+  }
+  const scan = mergeScan;
+  let pairs;
+  try { pairs = await scan.promise; }
+  catch { if (mergeScan === scan) mergeScan = null; return; }
+  if (demo || revision !== requestNumber || mergeScan !== scan) return;
+  const pair = [...pairs].find(([key]) => !dismissedMerges.has(key));
+  if (!pair) return;
+  const [key, ids] = pair;
+  panel.replaceChildren();
+  panel.hidden = false;
+  const subject = scan.entries.get(ids[0]).category === "쇼핑" ? "상품" : "공연";
+  add(panel, "strong", "같은 " + subject + "으로 보이는 캡처 2장을 합칠까요?");
+  const previews = add(panel, "div", "", "merge-previews");
+  for (const id of ids) {
+    const item = scan.entries.get(id);
+    const image = add(previews, "img", "");
+    image.src = "/image/" + id;
+    image.alt = item.title;
+  }
+  add(panel, "p", ids.map(id => scan.entries.get(id).title).join(" / "), "hint");
+  const actions = add(panel, "div", "", "actions");
+  const merge = add(actions, "button", "합치기", "primary");
+  const later = add(actions, "button", "나중에");
+  merge.onclick = async () => {
+    merge.disabled = later.disabled = true;
+    try {
+      await feature(ids[0], "link", ids[1]);
+      await refresh();
+    } catch (error) { add(panel, "p", error.message, "hint"); }
+    finally { merge.disabled = later.disabled = false; }
+  };
+  later.onclick = () => {
+    dismissedMerges.add(key);
+    showMergeSuggestion(items, revision);
+  };
+}
+
+function groupPages(item) {
+  const members = item.group ? libraryItems.filter(record => record.group === item.group) : [];
+  return members.some(record => record.id === item.id)
+    ? members.sort((left, right) => representativeScore(right) - representativeScore(left)) : [item];
+}
+
+function showMusic(data, fallbackTitle) {
+  const track = data?.track?.value?.trim() || fallbackTitle;
+  const artist = data?.artist?.value?.trim();
+  $("music-card").hidden = !track;
+  const link = $("music-link");
+  if (!track) {
+    link.removeAttribute("href");
+    return;
+  }
+  $("music-track").textContent = [track, artist].filter(Boolean).join(" · ");
+  const url = new URL("https://music.youtube.com/search");
+  url.searchParams.set("q", [track, artist].filter(Boolean).join(" "));
+  link.href = url.href;
+}
+
+function showDetails(item) {
+  currentItem = item;
+  $("detail-title").textContent = item.title ?? "";
+  $("detail-meta").textContent = [item.category, item.structured?.merchant?.value || item.place, dateLabel(item),
+    !scheduledCategories.has(item.category) || (item.status === "unknown" && item.schedule_note) ? "" : labels[item.status]].filter(Boolean).join(" · ");
+  if (scheduledCategories.has(item.category) && item.status === "unknown" && !item.schedule_note && !item.id.startsWith("sample-")) {
+    $("detail-meta").textContent += " · 확인한 날짜를 아래에서 수정할 수 있어요.";
+  }
+  $("detail-image").src = "/image/" + item.id;
+  $("ocr-text").textContent = item.text || "인식한 텍스트가 없습니다.";
+  const events = $("capture-events");
+  events.querySelectorAll("p").forEach(row => row.remove());
+  events.hidden = !item.events?.length;
+  for (const event of item.events ?? []) {
+    add(events,"p",[event.title,!event.start ? "날짜 확인 필요" : !event.end || event.start === event.end ? event.start : event.start + " ~ " + event.end,event.place].filter(Boolean).join(" · "));
+  }
+  $("detail-feedback").textContent = (item.warnings ?? []).join(" · ");
+  edit.hidden = item.id.startsWith("sample-");
+  edit.querySelector("button.primary").disabled = false;
+  $("delete").disabled = false;
+  for (const key of ["title","place","category","tags","start","end"]) edit.elements.namedItem(key).value = item[key] ?? "";
+  edit.elements.namedItem("secondary").value = item.secondary_categories?.[0] ?? "";
+  showStructured(item.category, item.structured);
+  const music = item.category === "음악 기록";
+  const fallbackTitle = music && item.tag_source === "visual" && item.title !== "제목 없는 캡처" ? item.title : "";
+  showMusic(music ? item.structured : null, fallbackTitle);
+  $("related-captures").hidden = demo || !config?.fieldSchemas;
+  $("related-captures").open = false;
+  $("related-items").replaceChildren();
+  updateDateFields();
+  $("restaurant-map").hidden = demo || item.category !== "맛집·카페";
+  $("open-restaurant-map").hidden = activeCategory !== "restaurant-candidates";
+  $("restaurant-name").value = restaurantName(item);
+  $("restaurant-feedback").textContent = restaurantNotes[item.id]?.name == null && $("restaurant-name").value
+    ? "캡처에서 찾은 이름이에요. 지도에서 열기 전에 확인해 주세요." : "";
+  if (!dialog.open) dialog.showModal();
+  const pages = groupPages(item);
+  const position = pages.findIndex(record => record.id === item.id);
+  $("group-pages").hidden = pages.length < 2;
+  $("group-position").textContent = (position + 1) + " / " + pages.length;
+  $("group-previous").disabled = position <= 0;
+  $("group-next").disabled = position >= pages.length - 1;
+  $("group-previous").onclick = () => { if (pages[position - 1]) showDetails(pages[position - 1]); };
+  $("group-next").onclick = () => { if (pages[position + 1]) showDetails(pages[position + 1]); };
+  if (!demo && config?.fieldSchemas && !item.id.startsWith("sample-")) {
+    feature(item.id, "view").catch(() => {});
+  }
+}
+
+function showCards(target, items) {
+  if (!items.length) return;
+  const grid = add(target, "div", "", "grid");
+  for (const item of items) {
+    const card = add(grid, "article", "", "card");
+    const visual = add(card, "button", "", "card-visual");
+    visual.type = "button";
+    visual.setAttribute("aria-label", item.category + " 스크린샷 원본 보기");
+    visual.addEventListener("click", () => showDetails(item));
+    const image = add(visual, "img", "");
+    image.src = "/image/" + item.id;
+    image.alt = "";
+    image.loading = "lazy";
+    const body = add(card, "div", "", "card-body");
+    const badges = add(body, "div", "", "card-labels");
+    add(badges, "span", item.category, "badge");
+    const pages = groupPages(item).length;
+    if (pages > 1 && activeCategory !== "review" && activeCategory !== "restaurant-candidates") {
+      add(badges, "span", "원본 " + pages + "장", "badge");
+    }
+    for (const category of item.secondary_categories ?? []) add(badges, "span", category, "badge");
+    const multiEvent = item.category === "공연·전시" && item.events?.length > 1;
+    if (multiEvent) add(badges, "span", "공연 " + item.events.length + "개", "badge");
+    else if (scheduledCategories.has(item.category)) add(badges, "span", labels[item.status], "badge").dataset.status = item.status;
+    if (item.category === "공연·전시" && !multiEvent && item.title) add(body, "strong", item.title);
+    if (multiEvent) {
+      const list = add(body, "ul", "", "card-event-list");
+      for (const event of item.events) {
+        const dates = event.start ? [event.start, event.end !== event.start ? event.end : ""].filter(Boolean).join(" ~ ") : "날짜 확인 필요";
+        add(list, "li", event.title + " · " + dates);
+      }
+    }
+    const name = item.category === "맛집·카페" ? restaurantName(item) : "";
+    if (name) add(body, "strong", name);
+    const restaurantList = item.category === "맛집·카페" && item.structured?.restaurant_list?.value;
+    if (restaurantList) {
+      const details = add(body, "details", "");
+      const names = restaurantList.split(",").map(name => name.trim()).filter(Boolean);
+      add(details, "summary", "캡처 속 맛집 " + names.length + "곳");
+      const list = add(details, "ol", "", "card-event-list");
+      for (const name of names) add(list, "li", name);
+    }
+    const line = [item.structured?.merchant?.value || item.place, dateLabel(item)].filter(Boolean).join(" · ");
+    if (line && !multiEvent) add(body, "p", line, "hint");
+    if (item.category === "쇼핑") {
+      const prices = new Set();
+      for (const record of groupPages(item)) {
+        if (record.category !== "쇼핑") continue;
+        const price = record.structured?.price?.value;
+        const kind = record.structured?.price_kind?.value;
+        if (price) prices.add(Number(price).toLocaleString("ko-KR") + "원" + (kind ? " · " + kind : ""));
+      }
+      if (prices.size) add(body, "p", [...prices].join(" / "), "hint");
+    }
+    if (item.category === "음악 기록") {
+      add(body, "p", item.structured?.track?.value || item.title, "hint");
+    }
+    if (item.reason) add(body, "p", "검색 근거 · " + item.reason, "hint");
+    if (!demo && item.category === "맛집·카페") {
+      const saved = Boolean(restaurantNotes[item.id]?.saved);
+      const button = add(card, "button", "", "candidate-bookmark");
+      button.type = "button";
+      button.setAttribute("aria-label", "맛집 후보 담기");
+      button.title = saved ? "후보에서 빼기" : "후보 담기";
+      button.setAttribute("aria-pressed", String(saved));
+      button.addEventListener("click", () => {
+        const next = button.getAttribute("aria-pressed") !== "true";
+        try {
+          saveRestaurantNote(item.id, {saved: next});
+          button.setAttribute("aria-pressed", String(next));
+          button.title = next ? "후보에서 빼기" : "후보 담기";
+          if (activeCategory === "restaurant-candidates") refresh();
+        } catch {
+          if (!body.querySelector('[role="status"]')) {
+            add(body, "p", "이 브라우저에서 후보를 저장할 수 없어요.", "hint").setAttribute("role", "status");
+          }
+        }
+      });
+      if (activeCategory !== "restaurant-candidates") continue;
+      const actions = add(body, "div", "", "card-actions");
+      const map = add(actions, "button", "지도에서 열기");
+      map.type = "button";
+      map.addEventListener("click", () => {
+        const name = restaurantName(item);
+        if (name) {
+          window.open(restaurantMapUrl(name, item.place), "_blank", "noopener,noreferrer");
+        } else {
+          showDetails(item);
+          $("restaurant-feedback").textContent = "캡처에서 가게 이름을 확인해 입력해 주세요.";
+          $("restaurant-name").focus();
+        }
+      });
+    }
+  }
+}
+
+async function refresh() {
+  const current = ++requestNumber;
+  const results = $("results");
+  for (const folderButton of document.querySelectorAll("#folders button, #library-tools button")) {
+    folderButton.setAttribute("aria-pressed", String(folderButton.dataset.category === activeCategory));
+  }
+  $("count").textContent = "불러오는 중";
+  try {
+    const reviewing = activeCategory === "review";
+    const candidates = activeCategory === "restaurant-candidates";
+    const params = new URLSearchParams({q:query.value.trim(),category:reviewing ? "" : candidates ? "맛집·카페" : activeCategory,demo:demo ? "1" : "0"});
+    let {items} = await api("/api/items?" + params);
+    const unfiltered = !demo && (query.value.trim() || activeCategory)
+      ? (await api("/api/items")).items : items;
+    if (current !== requestNumber) return;
+    libraryItems = unfiltered;
+    showUpcoming(unfiltered);
+    showMergeSuggestion(unfiltered, current);
+    if (!reviewing && !candidates) items = groupedCards(items);
+    if (candidates) items = items.filter(item => restaurantNotes[item.id]?.saved);
+    if (reviewing) {
+      const flagged = items.filter(item => item.category === "기타" || (!item.reviewed && item.warnings?.length));
+      items = flagged;
+    }
+    results.replaceChildren();
+    $("count").textContent = items.length + "개";
+    if (items.length === 0) {
+      const empty = add(results,"div","","empty");
+      const filtered = Boolean(query.value.trim() || activeCategory);
+      add(empty,"p",query.value.trim() ? "이 검색에 맞는 캡처가 없어요. 다른 장소나 단어로 찾아보세요."
+        : reviewing ? "검토할 캡처가 없어요." : candidates ? "맛집·카페 카드에서 후보를 담아 보세요."
+        : activeCategory ? "이 폴더에 분류된 캡처가 아직 없어요." : "아직 저장된 캡처가 없어요.");
+      if (!demo && !filtered) {
+        add(empty,"p","내 캡처를 추가하거나 예시에서 검색 흐름을 먼저 확인하세요.","hint");
+        add(empty,"button","샘플로 둘러보기").addEventListener("click", () => setDemo(true));
+      }
+      return;
+    }
+    if (query.value.trim()) {
+      const needsDateReview = item => scheduledCategories.has(item.category) && ["expired","outside","unknown"].includes(item.status);
+      const later = items.filter(needsDateReview);
+      const main = items.filter(item => !needsDateReview(item));
+      if (main.length) { add(results,"h2","검색 결과","result-title"); showCards(results, main); }
+      if (later.length) { add(results,"h2","종료·기간 외·일정 미확인","result-title"); showCards(results, later); }
+    } else showCards(results, items);
+  } catch (error) {
+    if (current !== requestNumber) return;
+    $("count").textContent = "";
+    results.replaceChildren();
+    add(results,"p",error.message,"empty");
+  }
+}
+
+function setDemo(value) {
+  demo = value;
+  $("mine").hidden = !demo;
+  $("upload-panel").hidden = demo;
+  $("library-tools").hidden = demo;
+  activeCategory = "";
+  query.value = demo ? "5만원 이하 니트는?" : "";
+  updateDateNote();
+  refresh();
+  if (!demo) syncFolder(false);
+}
+
+function updateDateNote() {
+  if (config) $("date-note").textContent = demo ? "예시 일정 기준 " + config.demoDate : "일정 기준 " + config.today + " · 한국 시간";
+}
+
+function file64(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(new Error("파일을 읽을 수 없습니다."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function upload(files, options = {}) {
+  if (busy || demo || !files.length) return;
+  busy = true;
+  $("files").disabled = true;
+  folderControls();
+  const feedback = $(options.target ?? "feedback");
+  const maximum = options.maximum ?? 30;
+  const batch = Array.from(files).slice(0,maximum);
+  let added = 0, duplicate = 0, warnings = 0;
+  const failed = [];
+  for (const [index,file] of batch.entries()) {
+    feedback.textContent = (index + 1) + " / " + batch.length + " · " + file.name;
+    try {
+      if (file.size > 12000000) throw new Error("12MB 초과");
+      const image = await file64(file);
+      const result = await api("/api/items",{filename:file.name,image,visual:true});
+      if (result.duplicate) duplicate++;
+      else added++;
+      if (result.warnings?.length) warnings++;
+      options.saved?.(file);
+    } catch (error) { failed.push(file.name + " (" + error.message + ")"); }
+  }
+  feedback.textContent = ["추가 " + added + "개", "중복 " + duplicate + "개",
+    warnings ? "인식 확인 " + warnings + "개" : "", failed.length ? "실패 " + failed.join(", ") : "",
+    files.length > batch.length ? "한 번에 " + maximum + "장까지 처리합니다." : ""].filter(Boolean).join(" · ");
+  $("files").disabled = false;
+  $("files").value = "";
+  busy = false;
+  folderControls();
+  if (!demo && added) {
+    if (!options.target) { activeCategory = ""; query.value = ""; }
+    refresh();
+  }
+  return {added, duplicate};
+}
+
+$("connect").addEventListener("click", connectFolder);
+$("sync").addEventListener("click", () => syncFolder(true));
+$("disconnect").addEventListener("click", async () => {
+  try {
+    await folderStore("readwrite", store => store.delete("chosen"));
+    folder = null;
+    folderControls();
+    folderMessage("폴더 연결을 해제했어요. 가져온 캡처는 보관함에 남아 있어요.");
+  } catch { folderMessage("폴더 연결을 해제하지 못했어요."); }
+});
+$("folder-fallback").addEventListener("change", event => {
+  const files = Array.from(event.target.files).filter(file => imageName(file.name) &&
+    file.webkitRelativePath.split("/").length <= 2);
+  event.target.value = "";
+  if (!files.length) { folderMessage("선택한 폴더 바로 아래에 지원되는 이미지가 없어요."); return; }
+  upload(files, {target:"folder-feedback", maximum:files.length});
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) syncFolder(false, true);
+});
+window.setInterval(() => {
+  if (!document.hidden) syncFolder(false, true);
+}, folderSyncInterval);
+$("files").addEventListener("change", event => upload(event.target.files));
+$("drop").addEventListener("dragover", event => { event.preventDefault(); $("drop").classList.add("over"); });
+$("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
+$("drop").addEventListener("drop", event => { event.preventDefault(); $("drop").classList.remove("over"); upload(event.dataTransfer.files); });
+$("mine").addEventListener("click", () => setDemo(false));
+$("search").addEventListener("submit", async event => {
+  event.preventDefault();
+  const question = query.value.trim();
+  if (event.submitter?.id !== "ask-submit") {
+    $("ask-panel").open = false;
+    refresh();
+    return;
+  }
+  if (!question) { query.focus(); return; }
+  $("ask-panel").open = true;
+  const output = $("ask-result");
+  const button = $("ask-submit");
+  button.disabled = true;
+  output.textContent = "보관함에서 답변 근거를 찾고 있어요.";
+  try {
+    const response = await api("/api/ask", {question, demo, ai: Boolean(config?.visual)});
+    output.replaceChildren();
+    if (response.mode === "fallback") add(output, "p", "FactChat 연결이 안 되어 캡처에서 추출한 정보를 보여줘요.", "hint");
+    if (response.summary) {
+      const summary = add(output, "section", "", "answer-summary");
+      add(summary, "strong", "FactChat 답변");
+      add(summary, "p", response.summary);
+    }
+    if (response.presentation === "dining_candidates") {
+      for (const line of response.lines) add(output, "p", line, "hint");
+      response.candidates.forEach((candidate, index) => {
+        const detail = [candidate.address || candidate.place, candidate.menu].filter(Boolean).join(" · ");
+        const actions = answerSource(output, {...candidate, category: "맛집·카페", restaurant_name: candidate.name}, index, candidate.name, candidate.menu);
+        const mapUrl = restaurantMapUrl(candidate.name, candidate.address || candidate.place);
+        const share = add(actions, "button", "공유 링크 복사");
+        share.type = "button";
+        share.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText([candidate.name, detail, mapUrl].filter(Boolean).join("\n"));
+            share.textContent = "복사했어요";
+          } catch {
+            share.textContent = "복사하지 못했어요";
+          }
+        };
+      });
+    } else if (response.table) {
+      for (const line of response.lines) add(output, "p", line, "hint");
+      if (!response.table.length) return;
+      showComparison(output, response, question);
+    } else if (response.presentation === "image_gallery" && response.sources.length) {
+      const gallery = add(output, "div", "", "quote-gallery");
+      response.sources.forEach((source, index) => {
+        const link = add(gallery, "a", "");
+        link.href = "/image/" + source.id;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const photo = add(link, "img", "");
+        photo.src = link.href;
+        photo.alt = "글귀 캡처 " + (index + 1) + " 원본 보기";
+      });
+    } else if (response.sources.length) {
+      add(output, "h3", "근거 캡처 " + response.sources.length + "장", "answer-heading");
+      response.sources.forEach((source, index) => {
+        const asksDate = /언제|날짜|기간|일정|까지|부터/.test(question);
+        const details = (response.lines[index] ?? "").replace(/^\[\d+\]\s*/, "").split(" · ")
+          .filter(value => (asksDate || value !== "날짜 캡처에서 확인할 수 없어요") && !(source.restaurant_name && value === "장소 " + source.place));
+        answerSource(output, source, index, source.restaurant_name || source.title, details.join(" · "));
+      });
+    } else {
+      const empty = add(output, "div", "", "answer-empty");
+      for (const line of response.lines) add(empty, "p", line);
+    }
+  } catch (error) { output.textContent = error.message; }
+  finally { button.disabled = false; }
+});
+query.addEventListener("search", refresh);
+for (const button of $("suggestions").querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    query.value = button.textContent;
+    activeCategory = "";
+    $("search").requestSubmit(button.hasAttribute("data-ask") ? $("ask-submit") : undefined);
+  });
+}
+$("close").addEventListener("click", () => dialog.close());
+$("save-restaurant-name").addEventListener("click", () => {
+  try {
+    saveRestaurantNote(currentItem.id, {name: $("restaurant-name").value.trim()});
+    $("restaurant-feedback").textContent = "지도 검색용 이름을 저장했어요.";
+  } catch { $("restaurant-feedback").textContent = "이 브라우저에서 이름을 저장할 수 없어요."; }
+});
+$("open-restaurant-map").addEventListener("click", () => {
+  const name = $("restaurant-name").value.trim();
+  if (!name) {
+    $("restaurant-feedback").textContent = "캡처에서 확인한 가게 이름을 입력해 주세요.";
+    $("restaurant-name").focus();
+    return;
+  }
+  window.open(restaurantMapUrl(name, edit.elements.namedItem("place").value.trim()), "_blank", "noopener,noreferrer");
+});
+async function changeItem(action, payload) {
+  const item = currentItem;
+  const controls = [edit.querySelector("button.primary"),$("delete")];
+  controls.forEach(control => control.disabled = true);
+  try {
+    await api("/api/items/" + item.id + "/" + action, payload);
+    if (currentItem === item) dialog.close();
+    refresh();
+  } catch (error) {
+    if (currentItem === item) $("detail-feedback").textContent = error.message;
+  } finally { if (currentItem === item) controls.forEach(control => control.disabled = false); }
+}
+function updateDateFields() {
+  const hidden = !scheduledCategories.has(edit.elements.namedItem("category").value);
+  for (const field of ["start", "end"]) edit.elements.namedItem(field).closest("label").hidden = hidden;
+}
+edit.elements.namedItem("category").addEventListener("change", event => {
+  if (edit.elements.namedItem("secondary").value === event.target.value) edit.elements.namedItem("secondary").value = "";
+  showStructured(event.target.value, currentItem?.structured);
+  updateDateFields();
+});
+$("related-captures").addEventListener("toggle", () => {
+  if ($("related-captures").open && dialog.open && currentItem) showRelated(currentItem);
+});
+edit.addEventListener("submit", event => {
+  event.preventDefault();
+  const payload = Object.fromEntries(new FormData(edit));
+  if (config?.fieldSchemas) {
+    payload.structured = Object.fromEntries([...$("structured-fields").querySelectorAll("input")].map(input => [input.dataset.structured,input.value]));
+  } else {
+    delete payload.secondary;
+  }
+  changeItem("edit", payload);
+});
+$("delete").addEventListener("click", () => {
+  if (confirm("이 스크린샷을 보관함에서 삭제할까요?")) changeItem("delete",{});
+});
+const folderStrip = $("folders"), folderScroll = $("folder-scroll");
+function updateFolderScroll() {
+  const limit = Math.max(0, folderStrip.scrollWidth - folderStrip.clientWidth);
+  folderScroll.hidden = limit === 0;
+  folderScroll.max = Math.max(1, limit);
+  folderScroll.value = Math.round(folderStrip.scrollLeft);
+}
+folderScroll.addEventListener("input", () => { folderStrip.scrollLeft = folderScroll.valueAsNumber; });
+folderStrip.addEventListener("scroll", updateFolderScroll, {passive:true});
+window.addEventListener("resize", updateFolderScroll);
+api("/api/config").then(data => {
+  config = data;
+  for (const item of ["", "review", "restaurant-candidates", ...config.categories]) {
+    const special = ["review", "restaurant-candidates"].includes(item);
+    const button = add($(special ? "library-tools" : "folders"), "button", "", "folder");
+    button.type = "button";
+    button.dataset.category = item;
+    button.setAttribute("aria-pressed", String(item === activeCategory));
+    add(button, "span", "", "folder-mark").setAttribute("aria-hidden", "true");
+    add(button, "span", item === "review" ? "분류 검토함" : item === "restaurant-candidates" ? "맛집 후보" : item || "전체");
+    $("library-tools").hidden = demo;
+    button.addEventListener("click", () => {
+      activeCategory = item;
+      query.value = "";
+      refresh();
+    });
+  }
+  const secondary = edit.elements.namedItem("secondary");
+  secondary.add(new Option("없음", ""));
+  for (const item of config.categories.filter(name => name !== "기타")) secondary.add(new Option(item,item));
+  secondary.closest("label").hidden = !config.fieldSchemas;
+  for (const item of config.categories) {
+    edit.elements.namedItem("category").add(new Option(item,item));
+  }
+  updateFolderScroll();
+  $("ask-ai-option").hidden = !config.visual;
+  updateDateNote();
+}).catch(error => $("feedback").textContent = error.message).finally(() => { refresh(); restoreFolder(); });
+</script>
+</body>
+</html>
