@@ -36,7 +36,7 @@ try {
         exit $LASTEXITCODE
     }
     if (Get-NetTCPConnection -LocalPort 8504 -State Listen -ErrorAction SilentlyContinue) {
-        throw 'The FactChat-enabled Dasi server may already be running at http://127.0.0.1:8504/.'
+        throw 'The FactChat-enabled SAVY server may already be running at http://127.0.0.1:8504/.'
     }
     python -B (Join-Path $PSScriptRoot 'app.py')
 } finally {
